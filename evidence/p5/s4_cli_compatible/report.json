@@ -1,0 +1,361 @@
+{
+  "baseline": {
+    "wasm_file": "vault_v1.wasm",
+    "wasm_sha256": "834cb3e1804a435b3f8f5015811786a67e048d642fe0bc1ab76f38dfae51c26a"
+  },
+  "candidate": {
+    "about": "Only version() changes",
+    "id": "compatible",
+    "wasm_file": "vault_v2_compat.wasm",
+    "wasm_sha256": "6f1a48b49e1c395ac2a598bf6190f797112435bb43d5e294e94dbb1562240477"
+  },
+  "claims": "A pass means: for the declared scenario steps, from this pre-state, no unexpected differences were observed and the required invariants held. It is not a security audit or proof of upgrade safety. Authorization is recorded under host simulation; cryptographic signatures are not verified. Only the steps, probes and invariants the adapter defines are covered.",
+  "coverage": {
+    "checkpoints": [
+      {
+        "invariants_candidate": {
+          "held": 2,
+          "not_applicable": 1,
+          "unavailable": 0,
+          "violated": 0
+        },
+        "name": "before upgrade",
+        "probes_candidate": 9,
+        "probes_control": 9
+      },
+      {
+        "invariants_candidate": {
+          "held": 3,
+          "not_applicable": 0,
+          "unavailable": 0,
+          "violated": 0
+        },
+        "name": "after upgrade",
+        "probes_candidate": 9,
+        "probes_control": 9
+      },
+      {
+        "invariants_candidate": {
+          "held": 2,
+          "not_applicable": 1,
+          "unavailable": 0,
+          "violated": 0
+        },
+        "name": "AliceDeposits(50)",
+        "probes_candidate": 9,
+        "probes_control": 9
+      },
+      {
+        "invariants_candidate": {
+          "held": 2,
+          "not_applicable": 1,
+          "unavailable": 0,
+          "violated": 0
+        },
+        "name": "BobWithdraws(80)",
+        "probes_candidate": 9,
+        "probes_control": 9
+      },
+      {
+        "invariants_candidate": {
+          "held": 2,
+          "not_applicable": 1,
+          "unavailable": 0,
+          "violated": 0
+        },
+        "name": "BobOverdraws(10000)",
+        "probes_candidate": 9,
+        "probes_control": 9
+      }
+    ],
+    "scenario_steps": 3
+  },
+  "finding_counts": {
+    "expected": 4,
+    "incomplete": 0,
+    "metadata": 20,
+    "unexpected": 0
+  },
+  "findings": [
+    {
+      "candidate": "",
+      "category": "Executable",
+      "checkpoint": "after upgrade",
+      "control": "",
+      "reason": "the supplied WASM was uploaded",
+      "status": "metadata",
+      "subject": "ContractCode(LedgerKeyContractCode { hash: Hash(6f1a48b49e1c395ac2a598bf6190f797112435bb43d5e294e94dbb1562240477) })"
+    },
+    {
+      "candidate": "",
+      "category": "TestTool",
+      "checkpoint": "after upgrade",
+      "control": "",
+      "reason": "code of a mocked test account",
+      "status": "metadata",
+      "subject": "ContractCode(LedgerKeyContractCode { hash: Hash(a41146d7d116b29faf18d228425fa97194e16df1d4f3e5d4f51c58ca557fcc6d) })"
+    },
+    {
+      "candidate": "",
+      "category": "TestTool",
+      "checkpoint": "after upgrade",
+      "control": "",
+      "reason": "mocked test account",
+      "status": "metadata",
+      "subject": "ContractData(LedgerKeyContractData { contract: Contract(ContractId(Hash(0000000000000000000000000000000000000000000000000000000000000001))), key: LedgerKeyContractInstance, durability: Persistent })"
+    },
+    {
+      "candidate": "",
+      "category": "Executable",
+      "checkpoint": "after upgrade",
+      "control": "",
+      "reason": "the target runs the supplied WASM",
+      "status": "metadata",
+      "subject": "target executable"
+    },
+    {
+      "candidate": "",
+      "category": "Nonce",
+      "checkpoint": "after upgrade",
+      "control": "",
+      "reason": "1 approval used by the upgrade itself; later ones renumbered",
+      "status": "metadata",
+      "subject": "used authorizations (1 raw entries)"
+    },
+    {
+      "candidate": "Ok(\"U32(2)\")",
+      "category": "Observable",
+      "checkpoint": "after upgrade",
+      "control": "Ok(\"U32(1)\")",
+      "reason": "the new version reports 2",
+      "status": "expected",
+      "subject": "vault.version"
+    },
+    {
+      "candidate": "",
+      "category": "Executable",
+      "checkpoint": "AliceDeposits(50)",
+      "control": "",
+      "reason": "the supplied WASM was uploaded",
+      "status": "metadata",
+      "subject": "ContractCode(LedgerKeyContractCode { hash: Hash(6f1a48b49e1c395ac2a598bf6190f797112435bb43d5e294e94dbb1562240477) })"
+    },
+    {
+      "candidate": "",
+      "category": "TestTool",
+      "checkpoint": "AliceDeposits(50)",
+      "control": "",
+      "reason": "code of a mocked test account",
+      "status": "metadata",
+      "subject": "ContractCode(LedgerKeyContractCode { hash: Hash(a41146d7d116b29faf18d228425fa97194e16df1d4f3e5d4f51c58ca557fcc6d) })"
+    },
+    {
+      "candidate": "",
+      "category": "TestTool",
+      "checkpoint": "AliceDeposits(50)",
+      "control": "",
+      "reason": "mocked test account",
+      "status": "metadata",
+      "subject": "ContractData(LedgerKeyContractData { contract: Contract(ContractId(Hash(0000000000000000000000000000000000000000000000000000000000000001))), key: LedgerKeyContractInstance, durability: Persistent })"
+    },
+    {
+      "candidate": "",
+      "category": "Executable",
+      "checkpoint": "AliceDeposits(50)",
+      "control": "",
+      "reason": "the target runs the supplied WASM",
+      "status": "metadata",
+      "subject": "target executable"
+    },
+    {
+      "candidate": "",
+      "category": "Nonce",
+      "checkpoint": "AliceDeposits(50)",
+      "control": "",
+      "reason": "1 approval used by the upgrade itself; later ones renumbered",
+      "status": "metadata",
+      "subject": "used authorizations (3 raw entries)"
+    },
+    {
+      "candidate": "Ok(\"U32(2)\")",
+      "category": "Observable",
+      "checkpoint": "AliceDeposits(50)",
+      "control": "Ok(\"U32(1)\")",
+      "reason": "the new version reports 2",
+      "status": "expected",
+      "subject": "vault.version"
+    },
+    {
+      "candidate": "",
+      "category": "Executable",
+      "checkpoint": "BobWithdraws(80)",
+      "control": "",
+      "reason": "the supplied WASM was uploaded",
+      "status": "metadata",
+      "subject": "ContractCode(LedgerKeyContractCode { hash: Hash(6f1a48b49e1c395ac2a598bf6190f797112435bb43d5e294e94dbb1562240477) })"
+    },
+    {
+      "candidate": "",
+      "category": "TestTool",
+      "checkpoint": "BobWithdraws(80)",
+      "control": "",
+      "reason": "code of a mocked test account",
+      "status": "metadata",
+      "subject": "ContractCode(LedgerKeyContractCode { hash: Hash(a41146d7d116b29faf18d228425fa97194e16df1d4f3e5d4f51c58ca557fcc6d) })"
+    },
+    {
+      "candidate": "",
+      "category": "TestTool",
+      "checkpoint": "BobWithdraws(80)",
+      "control": "",
+      "reason": "mocked test account",
+      "status": "metadata",
+      "subject": "ContractData(LedgerKeyContractData { contract: Contract(ContractId(Hash(0000000000000000000000000000000000000000000000000000000000000001))), key: LedgerKeyContractInstance, durability: Persistent })"
+    },
+    {
+      "candidate": "",
+      "category": "Executable",
+      "checkpoint": "BobWithdraws(80)",
+      "control": "",
+      "reason": "the target runs the supplied WASM",
+      "status": "metadata",
+      "subject": "target executable"
+    },
+    {
+      "candidate": "",
+      "category": "Nonce",
+      "checkpoint": "BobWithdraws(80)",
+      "control": "",
+      "reason": "1 approval used by the upgrade itself; later ones renumbered",
+      "status": "metadata",
+      "subject": "used authorizations (5 raw entries)"
+    },
+    {
+      "candidate": "Ok(\"U32(2)\")",
+      "category": "Observable",
+      "checkpoint": "BobWithdraws(80)",
+      "control": "Ok(\"U32(1)\")",
+      "reason": "the new version reports 2",
+      "status": "expected",
+      "subject": "vault.version"
+    },
+    {
+      "candidate": "",
+      "category": "Executable",
+      "checkpoint": "BobOverdraws(10000)",
+      "control": "",
+      "reason": "the supplied WASM was uploaded",
+      "status": "metadata",
+      "subject": "ContractCode(LedgerKeyContractCode { hash: Hash(6f1a48b49e1c395ac2a598bf6190f797112435bb43d5e294e94dbb1562240477) })"
+    },
+    {
+      "candidate": "",
+      "category": "TestTool",
+      "checkpoint": "BobOverdraws(10000)",
+      "control": "",
+      "reason": "code of a mocked test account",
+      "status": "metadata",
+      "subject": "ContractCode(LedgerKeyContractCode { hash: Hash(a41146d7d116b29faf18d228425fa97194e16df1d4f3e5d4f51c58ca557fcc6d) })"
+    },
+    {
+      "candidate": "",
+      "category": "TestTool",
+      "checkpoint": "BobOverdraws(10000)",
+      "control": "",
+      "reason": "mocked test account",
+      "status": "metadata",
+      "subject": "ContractData(LedgerKeyContractData { contract: Contract(ContractId(Hash(0000000000000000000000000000000000000000000000000000000000000001))), key: LedgerKeyContractInstance, durability: Persistent })"
+    },
+    {
+      "candidate": "",
+      "category": "Executable",
+      "checkpoint": "BobOverdraws(10000)",
+      "control": "",
+      "reason": "the target runs the supplied WASM",
+      "status": "metadata",
+      "subject": "target executable"
+    },
+    {
+      "candidate": "",
+      "category": "Nonce",
+      "checkpoint": "BobOverdraws(10000)",
+      "control": "",
+      "reason": "1 approval used by the upgrade itself; later ones renumbered",
+      "status": "metadata",
+      "subject": "used authorizations (5 raw entries)"
+    },
+    {
+      "candidate": "Ok(\"U32(2)\")",
+      "category": "Observable",
+      "checkpoint": "BobOverdraws(10000)",
+      "control": "Ok(\"U32(1)\")",
+      "reason": "the new version reports 2",
+      "status": "expected",
+      "subject": "vault.version"
+    }
+  ],
+  "intended_changes": {
+    "declared_rules_ignored_by_flag": false,
+    "rejected": [],
+    "rules": [
+      {
+        "candidate": "Ok(\"U32(2)\")",
+        "category": "Observable",
+        "checkpoint": "after upgrade",
+        "control": "Ok(\"U32(1)\")",
+        "count": 1,
+        "matched": true,
+        "reason": "the new version reports 2",
+        "subject": "vault.version"
+      },
+      {
+        "candidate": "Ok(\"U32(2)\")",
+        "category": "Observable",
+        "checkpoint": "AliceDeposits(50)",
+        "control": "Ok(\"U32(1)\")",
+        "count": 1,
+        "matched": true,
+        "reason": "the new version reports 2",
+        "subject": "vault.version"
+      },
+      {
+        "candidate": "Ok(\"U32(2)\")",
+        "category": "Observable",
+        "checkpoint": "BobWithdraws(80)",
+        "control": "Ok(\"U32(1)\")",
+        "count": 1,
+        "matched": true,
+        "reason": "the new version reports 2",
+        "subject": "vault.version"
+      },
+      {
+        "candidate": "Ok(\"U32(2)\")",
+        "category": "Observable",
+        "checkpoint": "BobOverdraws(10000)",
+        "control": "Ok(\"U32(1)\")",
+        "count": 1,
+        "matched": true,
+        "reason": "the new version reports 2",
+        "subject": "vault.version"
+      }
+    ]
+  },
+  "scenario": {
+    "about": "Token vault with two depositors; deposit, withdraw and an overdraw that must fail",
+    "id": "vault"
+  },
+  "schema_version": "1",
+  "tool": {
+    "name": "upgradeproof",
+    "soroban_sdk": "30.0.0",
+    "version": "0.1.0"
+  },
+  "verdict": {
+    "exit_code": 0,
+    "incomplete_evidence": false,
+    "outcome": "pass",
+    "reasons": [
+      "no unexpected findings; required invariants held; no required evidence missing"
+    ]
+  }
+}

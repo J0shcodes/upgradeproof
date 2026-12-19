@@ -1,0 +1,111 @@
+ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=CARGO_HOME/registry/src= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 STELLAR_CLI_VERSION=30.1.0 cargo rustc --locked --manifest-path=contracts/vault-v1/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
+    Finished `release` profile [optimized] target(s) in 0.19s
+ℹ️  Build Summary:
+    Wasm File: target/wasm32v1-none/release/vault_v1.wasm (3380 bytes optimized (original size was 4120 bytes))
+    Wasm Hash: 834cb3e1804a435b3f8f5015811786a67e048d642fe0bc1ab76f38dfae51c26a
+    Wasm Size: 3380 bytes optimized (original size was 4120 bytes)
+    Exported Functions: 8 found
+      • __constructor
+      • admin
+      • balance
+      • deposit
+      • liabilities
+      • upgrade
+      • version
+      • withdraw
+✅ Build Complete
+$ stellar keys generate up_admin --fund
+✅ Key saved with alias up_admin in "STELLAR_CONFIG/identity/up_admin.toml"
+✅ Account up_admin funded on "Test SDF Network ; September 2015"
+
+$ stellar keys generate up_alice --fund
+✅ Key saved with alias up_alice in "STELLAR_CONFIG/identity/up_alice.toml"
+✅ Account up_alice funded on "Test SDF Network ; September 2015"
+
+$ stellar keys generate up_bob --fund
+✅ Key saved with alias up_bob in "STELLAR_CONFIG/identity/up_bob.toml"
+✅ Account up_bob funded on "Test SDF Network ; September 2015"
+
+$ stellar keys generate up_mallory --fund
+✅ Key saved with alias up_mallory in "STELLAR_CONFIG/identity/up_mallory.toml"
+✅ Account up_mallory funded on "Test SDF Network ; September 2015"
+
+$ stellar contract asset deploy --asset UPT:GDG7PG56ETCLGRPY2OR647KTCR4ZZKUCVZ253ICBEHZ4DOPNKKSQ2VXG --source-account up_admin
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 4e1c552b860fa00e2d52a719c6e7e08f522601120feac444efafb2d5bb6945ea
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/4e1c552b860fa00e2d52a719c6e7e08f522601120feac444efafb2d5bb6945ea
+🔗 https://lab.stellar.org/r/testnet/contract/CDGSNUUUI7WZIXELLYTBJXSJJMLWONBEHDPD7AIFTGQ7X6AN5ALEUT3U
+✅ Deployed!
+CDGSNUUUI7WZIXELLYTBJXSJJMLWONBEHDPD7AIFTGQ7X6AN5ALEUT3U
+$ stellar tx new change-trust --source-account up_alice --line UPT:GDG7PG56ETCLGRPY2OR647KTCR4ZZKUCVZ253ICBEHZ4DOPNKKSQ2VXG
+ℹ️  Signing transaction: 0d044950bac761ae139db4bd1bfcb4d6358aed7e4cd872033b57cc8ed827a3fa
+
+$ stellar tx new change-trust --source-account up_bob --line UPT:GDG7PG56ETCLGRPY2OR647KTCR4ZZKUCVZ253ICBEHZ4DOPNKKSQ2VXG
+ℹ️  Signing transaction: 5a00e15a2ce4854279a19594480694965133c6e9e13f42014019483f5e8055e4
+
+$ stellar contract invoke --id CDGSNUUUI7WZIXELLYTBJXSJJMLWONBEHDPD7AIFTGQ7X6AN5ALEUT3U --source-account up_admin -- mint --to GDEBKSFNFSU523AR2YXHSISOG3UWJDXDPGIMIAJMU7OO4CEQCOATZFP3 --amount 1000
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 679f785a604541dadf48dfb9b5aa4354ae87ba383069950d80436709b408539f
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/679f785a604541dadf48dfb9b5aa4354ae87ba383069950d80436709b408539f
+📅 CDGSNUUUI7WZIXELLYTBJXSJJMLWONBEHDPD7AIFTGQ7X6AN5ALEUT3U - Success - Event: MintWithAmountOnly (mint), to: "GDEBKSFNFSU523AR2YXHSISOG3UWJDXDPGIMIAJMU7OO4CEQCOATZFP3", sep0011_asset: "UPT:GDG7PG56ETCLGRPY2OR647KTCR4ZZKUCVZ253ICBEHZ4DOPNKKSQ2VXG", amount: "1000"
+
+$ stellar contract invoke --id CDGSNUUUI7WZIXELLYTBJXSJJMLWONBEHDPD7AIFTGQ7X6AN5ALEUT3U --source-account up_admin -- mint --to GBVXD3PLZUCTACI75SD7BNQIJDL475A4BHXJSUKQ5IRQ3YOJNUPMOP4V --amount 1000
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 8297d674c072277878812ab1efb2e7b6d48202832afa5be9d39062766278592f
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/8297d674c072277878812ab1efb2e7b6d48202832afa5be9d39062766278592f
+📅 CDGSNUUUI7WZIXELLYTBJXSJJMLWONBEHDPD7AIFTGQ7X6AN5ALEUT3U - Success - Event: MintWithAmountOnly (mint), to: "GBVXD3PLZUCTACI75SD7BNQIJDL475A4BHXJSUKQ5IRQ3YOJNUPMOP4V", sep0011_asset: "UPT:GDG7PG56ETCLGRPY2OR647KTCR4ZZKUCVZ253ICBEHZ4DOPNKKSQ2VXG", amount: "1000"
+
+$ stellar contract deploy --wasm target/wasm32v1-none/release/vault_v1.wasm --source-account up_admin -- --admin GDG7PG56ETCLGRPY2OR647KTCR4ZZKUCVZ253ICBEHZ4DOPNKKSQ2VXG --token CDGSNUUUI7WZIXELLYTBJXSJJMLWONBEHDPD7AIFTGQ7X6AN5ALEUT3U
+ℹ️  Uploading contract WASM…
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 28f509ae90585c58aa6e9266b8d010b4b1fcc47bde4c749485b5bec2ac294999
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/28f509ae90585c58aa6e9266b8d010b4b1fcc47bde4c749485b5bec2ac294999
+ℹ️  Deploying contract using wasm hash 834cb3e1804a435b3f8f5015811786a67e048d642fe0bc1ab76f38dfae51c26a
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: cb2410b6d4ee8bff40c34cfd813ea8788fc3a6285b61f9ee5be3ff8b996fd542
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/cb2410b6d4ee8bff40c34cfd813ea8788fc3a6285b61f9ee5be3ff8b996fd542
+🔗 https://lab.stellar.org/r/testnet/contract/CAYAJ2RMJMWKEPPMW7S5EKEN2OW7DRVB3ZMSEM4PHACOVHCCLL7XEIRD
+✅ Deployed!
+CAYAJ2RMJMWKEPPMW7S5EKEN2OW7DRVB3ZMSEM4PHACOVHCCLL7XEIRD
+$ stellar contract invoke --id CAYAJ2RMJMWKEPPMW7S5EKEN2OW7DRVB3ZMSEM4PHACOVHCCLL7XEIRD --source-account up_alice -- deposit --from GDEBKSFNFSU523AR2YXHSISOG3UWJDXDPGIMIAJMU7OO4CEQCOATZFP3 --amount 500
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 411680efb0b4bd22370ce15edf3de9ff96fd710ac68e0e831fee980116a876ec
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/411680efb0b4bd22370ce15edf3de9ff96fd710ac68e0e831fee980116a876ec
+📅 CDGSNUUUI7WZIXELLYTBJXSJJMLWONBEHDPD7AIFTGQ7X6AN5ALEUT3U - Success - Event: [{"symbol":"transfer"},{"address":"GDEBKSFNFSU523AR2YXHSISOG3UWJDXDPGIMIAJMU7OO4CEQCOATZFP3"},{"address":"CAYAJ2RMJMWKEPPMW7S5EKEN2OW7DRVB3ZMSEM4PHACOVHCCLL7XEIRD"},{"string":"UPT:GDG7PG56ETCLGRPY2OR647KTCR4ZZKUCVZ253ICBEHZ4DOPNKKSQ2VXG"}] = {"i128":"500"}
+"500"
+$ stellar contract invoke --id CAYAJ2RMJMWKEPPMW7S5EKEN2OW7DRVB3ZMSEM4PHACOVHCCLL7XEIRD --source-account up_bob -- deposit --from GBVXD3PLZUCTACI75SD7BNQIJDL475A4BHXJSUKQ5IRQ3YOJNUPMOP4V --amount 200
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 3a08f9878de59ad441d13ce6728017edfd3597f352841cc960bc54a504a8f60d
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/3a08f9878de59ad441d13ce6728017edfd3597f352841cc960bc54a504a8f60d
+📅 CDGSNUUUI7WZIXELLYTBJXSJJMLWONBEHDPD7AIFTGQ7X6AN5ALEUT3U - Success - Event: [{"symbol":"transfer"},{"address":"GBVXD3PLZUCTACI75SD7BNQIJDL475A4BHXJSUKQ5IRQ3YOJNUPMOP4V"},{"address":"CAYAJ2RMJMWKEPPMW7S5EKEN2OW7DRVB3ZMSEM4PHACOVHCCLL7XEIRD"},{"string":"UPT:GDG7PG56ETCLGRPY2OR647KTCR4ZZKUCVZ253ICBEHZ4DOPNKKSQ2VXG"}] = {"i128":"200"}
+"200"
+$ stellar contract invoke --id CAYAJ2RMJMWKEPPMW7S5EKEN2OW7DRVB3ZMSEM4PHACOVHCCLL7XEIRD --source-account up_admin --send no -- balance --who GDEBKSFNFSU523AR2YXHSISOG3UWJDXDPGIMIAJMU7OO4CEQCOATZFP3
+"500"
+$ stellar contract invoke --id CAYAJ2RMJMWKEPPMW7S5EKEN2OW7DRVB3ZMSEM4PHACOVHCCLL7XEIRD --source-account up_admin --send no -- balance --who GBVXD3PLZUCTACI75SD7BNQIJDL475A4BHXJSUKQ5IRQ3YOJNUPMOP4V
+"200"
+$ stellar contract invoke --id CAYAJ2RMJMWKEPPMW7S5EKEN2OW7DRVB3ZMSEM4PHACOVHCCLL7XEIRD --source-account up_admin --send no -- liabilities
+"700"
+$ stellar contract invoke --id CAYAJ2RMJMWKEPPMW7S5EKEN2OW7DRVB3ZMSEM4PHACOVHCCLL7XEIRD --source-account up_admin --send no -- admin
+"GDG7PG56ETCLGRPY2OR647KTCR4ZZKUCVZ253ICBEHZ4DOPNKKSQ2VXG"
+$ stellar contract invoke --id CAYAJ2RMJMWKEPPMW7S5EKEN2OW7DRVB3ZMSEM4PHACOVHCCLL7XEIRD --source-account up_admin --send no -- version
+1
+$ stellar contract invoke --id CDGSNUUUI7WZIXELLYTBJXSJJMLWONBEHDPD7AIFTGQ7X6AN5ALEUT3U --source-account up_admin --send no -- balance --id CAYAJ2RMJMWKEPPMW7S5EKEN2OW7DRVB3ZMSEM4PHACOVHCCLL7XEIRD
+"700"
+$ stellar contract invoke --id CDGSNUUUI7WZIXELLYTBJXSJJMLWONBEHDPD7AIFTGQ7X6AN5ALEUT3U --source-account up_admin --send no -- balance --id GDEBKSFNFSU523AR2YXHSISOG3UWJDXDPGIMIAJMU7OO4CEQCOATZFP3
+"500"
+$ stellar contract invoke --id CDGSNUUUI7WZIXELLYTBJXSJJMLWONBEHDPD7AIFTGQ7X6AN5ALEUT3U --source-account up_admin --send no -- balance --id GBVXD3PLZUCTACI75SD7BNQIJDL475A4BHXJSUKQ5IRQ3YOJNUPMOP4V
+"800"

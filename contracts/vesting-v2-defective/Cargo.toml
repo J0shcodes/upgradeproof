@@ -1,0 +1,14 @@
+[package]
+name = "vesting-v2-defective"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "lib.rs"
+crate-type = ["cdylib"]
+doctest = false
+test = false
+
+[dependencies]
+soroban-sdk = { workspace = true }

@@ -1,0 +1,12 @@
+entry	last_modified	live_until
+vault instance	6286774	6407729
+vault code	6286769	6407728
+vault balance alice	6286772	6407731
+vault balance bob	6286774	6407733
+token instance	6286761	6407720
+token balance of vault	6286774	6805172
+account admin	6286770	None
+account alice	6286772	None
+account bob	6286774	None
+trustline alice	6286772	None
+trustline bob	6286774	None

@@ -1,0 +1,8 @@
+vault.alice=500
+vault.bob=200
+vault.liabilities=700
+vault.admin=GDG7PG56ETCLGRPY2OR647KTCR4ZZKUCVZ253ICBEHZ4DOPNKKSQ2VXG
+vault.version=1
+token.vault=700
+token.alice=500
+token.bob=800

@@ -1,0 +1,17 @@
+started_utc=2026-12-18T18:10:17Z
+prechecks=ok
+$ stellar contract upload --network testnet --source-account up_admin --wasm target/wasm32v1-none/release/vault_v2_compat.wasm
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: a2e25a1af0447bcbb85547514135a1bc15e2d94473f27cc061eea3faf21bbded
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/a2e25a1af0447bcbb85547514135a1bc15e2d94473f27cc061eea3faf21bbded
+6f1a48b49e1c395ac2a598bf6190f797112435bb43d5e294e94dbb1562240477
+$ stellar contract invoke --network testnet --source-account up_admin --id CAYAJ2RMJMWKEPPMW7S5EKEN2OW7DRVB3ZMSEM4PHACOVHCCLL7XEIRD -- upgrade --new_wasm_hash 6f1a48b49e1c395ac2a598bf6190f797112435bb43d5e294e94dbb1562240477
+
+ℹ️  Simulating transaction…
+ℹ️  Signing transaction: 344618db0038b222edab8bebf96232809a5e50bad78fa1e6bcb335562f4ad116
+🌎 Sending transaction…
+✅ Transaction submitted successfully!
+🔗 https://stellar.expert/explorer/testnet/tx/344618db0038b222edab8bebf96232809a5e50bad78fa1e6bcb335562f4ad116
+finished_utc=2026-12-18T18:10:58Z

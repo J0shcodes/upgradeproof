@@ -1,0 +1,60 @@
+# Release gate for ONE candidate. Run by hand (Actions > release-gate > Run workflow).
+# The gate step is the bare CLI invocation: its exit code IS the job result.
+#   exit 0 -> job passes   exit 1 -> job fails (regression)   exit 2 -> job fails (could not check)
+# No `continue-on-error`, no `|| true`, nothing that hides a non-zero exit.
+name: release-gate
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: "Scenario id (see `upgradeproof list`), e.g. vault or vesting"
+        required: true
+      candidate:
+        description: "Candidate id, e.g. state-bug, auth-bug, event, units-bug, compatible"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Stellar CLI 30.1.0 (release binary, sha256 pinned; soroban-sdk 30 refuses plain cargo builds)
+        run: |
+          curl -sSfL -o stellar.tgz https://github.com/stellar/stellar-cli/releases/download/v30.1.0/stellar-cli-30.1.0-x86_64-unknown-linux-gnu.tar.gz
+          echo "3b63e324c205273d06bced9a629b8b797b39bd160c75badfc261cebf0fcba67b  stellar.tgz" | sha256sum --check --strict
+          mkdir -p "$HOME/.local/bin"
+          tar xzf stellar.tgz -C "$HOME/.local/bin" stellar
+          rm stellar.tgz
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Show pinned toolchain
+        run: |
+          rustc -Vv
+          cargo -V
+          stellar --version
+
+      - name: Build every fixture to WASM (stellar contract build --locked)
+        run: scripts/build_fixtures.sh
+
+      - name: Build the CLI (debug profile)
+        run: cargo build -p upgradeproof-cli --locked
+
+      - name: Release gate
+        env:
+          SCENARIO: ${{ inputs.scenario }}
+          CANDIDATE: ${{ inputs.candidate }}
+        run: target/debug/upgradeproof check --scenario "$SCENARIO" --candidate "$CANDIDATE" --out-dir gate-out
+
+      - name: Upload gate reports (also when the gate failed)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-${{ inputs.scenario }}-${{ inputs.candidate }}
+          path: gate-out
+          if-no-files-found: warn

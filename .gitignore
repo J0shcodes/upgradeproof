@@ -1,0 +1,9 @@
+target/
+.env
+.env.*
+.stellar/
+.soroban/
+contracts/*/test_snapshots/
+demo-out/
+ci-matrix-out/
+out/

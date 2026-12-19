@@ -1,0 +1,9 @@
+
+running 4 tests
+test compatible_upgrade_on_imported_state_passes ... ok
+test imports_match_testnet_and_are_independent ... ok
+test state_regression_is_detected_on_imported_state ... ok
+test upgrade_without_credentials_is_rejected_on_imported_state ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.11s
+

@@ -1,0 +1,12 @@
+[package]
+name = "upgradeproof-examples"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+doctest = false
+
+[dependencies]
+harness = { path = "../../experiments/harness" }
+soroban-sdk = { workspace = true, features = ["testutils"] }

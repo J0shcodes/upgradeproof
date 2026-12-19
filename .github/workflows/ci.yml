@@ -1,0 +1,63 @@
+# Build, test and regression matrix. Must stay green on main.
+# Deliberately bad candidates are asserted to exit 1 inside scripts/ci_matrix.sh;
+# the red/green release gate itself is in release-gate.yml.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      # rust-toolchain.toml pins rustc and the wasm target; rustup installs them on first use.
+      - name: Install Stellar CLI 30.1.0 (release binary, sha256 pinned; soroban-sdk 30 refuses plain cargo builds)
+        run: |
+          curl -sSfL -o stellar.tgz https://github.com/stellar/stellar-cli/releases/download/v30.1.0/stellar-cli-30.1.0-x86_64-unknown-linux-gnu.tar.gz
+          echo "3b63e324c205273d06bced9a629b8b797b39bd160c75badfc261cebf0fcba67b  stellar.tgz" | sha256sum --check --strict
+          mkdir -p "$HOME/.local/bin"
+          tar xzf stellar.tgz -C "$HOME/.local/bin" stellar
+          rm stellar.tgz
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Show pinned toolchain
+        run: |
+          rustc -Vv
+          cargo -V
+          stellar --version
+
+      - name: Build every fixture to WASM (stellar contract build --locked)
+        run: scripts/build_fixtures.sh
+
+      - name: Check WASM digests against ci/expected_digests.txt
+        run: |
+          cd target/wasm32v1-none/release
+          sha256sum --check --strict "$GITHUB_WORKSPACE/ci/expected_digests.txt"
+
+      - name: Unit and integration tests
+        run: cargo test --workspace --locked -- --test-threads=1
+
+      - name: Build the CLI (debug profile; release aborts on panic and the CLI refuses it)
+        run: cargo build -p upgradeproof-cli --locked
+
+      - name: Regression matrix (asserts exit 0, 1 and 2 for every case)
+        run: scripts/ci_matrix.sh ci-matrix-out
+
+      - name: Upload build and matrix artefacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-artefacts
+          path: |
+            ci-matrix-out
+            target/wasm32v1-none/release/*.wasm
+          if-no-files-found: warn

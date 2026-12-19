@@ -1,0 +1,12 @@
+read_at_utc=2026-12-18T18:06:11Z
+latest_ledger=6318703
+vault=CAYAJ2RMJMWKEPPMW7S5EKEN2OW7DRVB3ZMSEM4PHACOVHCCLL7XEIRD
+live_code_sha256=834cb3e1804a435b3f8f5015811786a67e048d642fe0bc1ab76f38dfae51c26a
+vault.version=1
+vault.admin=GDG7PG56ETCLGRPY2OR647KTCR4ZZKUCVZ253ICBEHZ4DOPNKKSQ2VXG
+vault.alice=500
+vault.bob=200
+vault.liabilities=700
+token.vault=700
+token.alice=500
+token.bob=800
