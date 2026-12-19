@@ -64,7 +64,7 @@ Use the debug build: a `--release` build aborts on panic and the CLI refuses it.
 | Network needed | No (after `cargo fetch`) | Yes |
 
 ### Testnet evidence (compatible upgrade only)
-On 2026-12-18 the compatible vault candidate was uploaded and applied to an existing, seeded testnet vault, signed by the vault's admin. Transactions and reads: [evidence/p5/](evidence/p5/).
+On 2026-12-18 the compatible vault candidate was uploaded and applied to an existing, seeded testnet vault, signed by the vault's admin. Transactions and reads: [evidence/p5/](evidence/p5/). A later read-only check ([s8_live_before_submission.txt](evidence/p5/s8_live_before_submission.txt), 2026-12-19 23:35 UTC, ledger 6339938) found the vault still on the upgraded code with the same balances.
 
 | Item | Value |
 |---|---|
@@ -80,7 +80,25 @@ On 2026-12-18 the compatible vault candidate was uploaded and applied to an exis
 Explorer: `https://stellar.expert/explorer/testnet/tx/<hash>`. The saved snapshot in `evidence/x5/` is a **historical local copy** of the pre-upgrade state (2026-12-16), not live state. Testnet may be reset, so these IDs may stop resolving.
 
 ## CI
-CI_PLACEHOLDER
+- `.github/workflows/ci.yml` builds every fixture, checks the WASM digests in [ci/expected_digests.txt](ci/expected_digests.txt), runs the tests and the matrix. It expects the defective candidates to exit 1, so it stays green.
+- `.github/workflows/release-gate.yml` is started by hand for one scenario and candidate. Its job goes **red** when the CLI exits 1 or 2. It is not wired to merges or deployments, so a red run is the gate doing its job, not a broken pipeline.
+
+Runs on commit `22baf96` (the first commit of this repository; the only later change is this table in the README). Each run uploaded its reports as an artefact. The exit code of each red run was 1 (a regression verdict), not 2.
+
+| Run | Result | Meaning |
+|---|---|---|
+| [`ci` 50552813142](https://github.com/J0shcodes/upgradeproof/actions/runs/50552813142) | success | build with pinned Stellar CLI, WASM digests match `ci/expected_digests.txt` on GitHub's runner, 77 tests, 18-case matrix, artefact upload |
+| [`release-gate` vault/compatible 50552837677](https://github.com/J0shcodes/upgradeproof/actions/runs/50552837677) | success | a safe upgrade passes the gate (exit 0) |
+| [`release-gate` vault/event 50552830611](https://github.com/J0shcodes/upgradeproof/actions/runs/50552830611) | success | a declared intended change passes (exit 0) |
+| [`release-gate` vesting/compatible 50552864830](https://github.com/J0shcodes/upgradeproof/actions/runs/50552864830) | success | second contract, safe upgrade passes (exit 0) |
+| [`release-gate` vault/state-bug 50552816812](https://github.com/J0shcodes/upgradeproof/actions/runs/50552816812) | **failure, intended** | state bug blocked (exit 1) |
+| [`release-gate` vault/auth-bug 50552823854](https://github.com/J0shcodes/upgradeproof/actions/runs/50552823854) | **failure, intended** | dropped authorisation blocked (exit 1) |
+| [`release-gate` vault/open-upgrade 50552844362](https://github.com/J0shcodes/upgradeproof/actions/runs/50552844362) | **failure, intended** | upgrade function open to anyone blocked (exit 1) |
+| [`release-gate` vault/no-upgrade 50552851157](https://github.com/J0shcodes/upgradeproof/actions/runs/50552851157) | **failure, intended** | candidate with no working upgrade path blocked (exit 1) |
+| [`release-gate` vesting/units-bug 50552857469](https://github.com/J0shcodes/upgradeproof/actions/runs/50552857469) | **failure, intended** | time-units mistake blocked (exit 1) |
+| [`release-gate` vesting/open-upgrade 50552871831](https://github.com/J0shcodes/upgradeproof/actions/runs/50552871831) | **failure, intended** | second contract, open upgrade blocked (exit 1) |
+
+Earlier runs in the author's private development repository are not linked here.
 
 ## What this does not claim
 - It is **not a security audit** and does not prove an upgrade safe. A pass means: for the steps, probes and invariants an adapter defines, no unexpected difference was observed from that pre-state.
