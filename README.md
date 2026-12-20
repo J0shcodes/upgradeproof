@@ -106,7 +106,7 @@ Earlier runs in the author's private development repository are not linked here.
 - Authorisation is recorded under host simulation. A rejected step shows a call failed, not why.
 - Coverage is limited to two example contracts. No mainnet use. The independent challenge was a separate Claude Code session, not a human audit.
 - Known small gaps, all low severity: a mistyped option leaves an earlier report in place (check the exit code); the testnet read script is lenient about some malformed inputs; an invariant the adapter never reports is not noticed by the engine; in a run where baseline and candidate are the same WASM an upgrade that does nothing cannot be detected. See [docs/CLI.md](docs/CLI.md) and [docs/ADAPTER_GUIDE.md](docs/ADAPTER_GUIDE.md).
-- Development used Claude Code under the author's supervision, including one separate Claude Code session as an independent challenge. Detailed working notes are kept privately; `evidence/` here holds only the saved testnet snapshot and the testnet upgrade record.
+- Development used Claude Code under the author's supervision, including one separate Claude Code session as an independent challenge. Detailed working notes are kept privately; `evidence/` here holds only the saved testnet snapshot and the testnet upgrade record (see [evidence/README.md](evidence/README.md)).
 
 ## Layout
 `contracts/` fixture contracts (good and deliberately defective, **never deploy the defective ones**) · `experiments/harness` engine · `crates/upgradeproof-cli` command line · `crates/upgradeproof-examples` adapters · `scripts/` build, demo, CI matrix and testnet read/upgrade scripts · `ci/` expected digests · `docs/` · `evidence/` the saved testnet snapshot (`x5`) and the testnet upgrade record (`p5`).

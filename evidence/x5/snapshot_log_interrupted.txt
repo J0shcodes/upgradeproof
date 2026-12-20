@@ -1,53 +1,0 @@
-checkpoint 6286783 published at 2026-12-16T22:46:31+01:00
-⚠️  settings.dotenv_parent_resolution is not set, so .env files are loaded from parent directories. Unless explicitly set, it will default to false in the next major release. Add it to STELLAR_CONFIG/config.toml:
-
-  +[settings]
-  +dotenv_parent_resolution = false
-
-🌎 Downloading history https://history.stellar.org/prd/core-testnet/core_testnet_001/history/00/5f/ed/history-005fedbf.json
-[1A[2K🌎 Downloaded history https://history.stellar.org/prd/core-testnet/core_testnet_001/history/00/5f/ed/history-005fedbf.json
-ℹ️  Ledger: 6286783
-ℹ️  Network Passphrase: Test SDF Network ; September 2015
-ℹ️  Network id: cee0302d59844d32bdca915c8203dd44b33fbb7edc19051ea37abedf28ecd472
-🌎 Downloading ledger headers https://history.stellar.org/prd/core-testnet/core_testnet_001/ledger/00/5f/ed/ledger-005fedbf.xdr.gz
-[1A[2K🌎 Downloaded ledger headers for ledger 6286783
-ℹ️  Ledger Close Time: 1797457569
-ℹ️  Base Reserve: 5000000
-🌎 Downloading bucket 0 18740f944849f72551420707d829998fbcacaaf009fdccad01077f47dfa2d53d…
-[1A[2K🌎 Downloaded bucket 0 18740f944849f72551420707d829998fbcacaaf009fdccad01077f47dfa2d53d (19.4 KB)
-🌎 Downloading bucket 1 32740a30bf2848d660e4f201e45e8c6c77f3fd8100aca05ad40c57267a9fb9c9…
-[1A[2K🌎 Downloaded bucket 1 32740a30bf2848d660e4f201e45e8c6c77f3fd8100aca05ad40c57267a9fb9c9 (18.7 KB)
-🌎 Downloading bucket 2 7465c703f96a8df0d9f6efdfe9f2d16b6eb58d32f7c42032d98e4b44163b6308…
-[1A[2K🌎 Downloaded bucket 2 7465c703f96a8df0d9f6efdfe9f2d16b6eb58d32f7c42032d98e4b44163b6308 (68.6 KB)
-🌎 Downloading bucket 3 f583c9cc7d7e24fa5de954516da575d18c0f8d5b49bf2b74c039af1fd86f96cb…
-[1A[2K🌎 Downloaded bucket 3 f583c9cc7d7e24fa5de954516da575d18c0f8d5b49bf2b74c039af1fd86f96cb (68.0 KB)
-🌎 Downloading bucket 4 e172200e47f9bd1fa5ecfc785c17aafd6047c8c301e69194dde8c260ad2d1585…
-[1A[2K🌎 Downloaded bucket 4 e172200e47f9bd1fa5ecfc785c17aafd6047c8c301e69194dde8c260ad2d1585 (118.6 KB)
-🌎 Downloading bucket 5 633dbfc207f18fe6269ef6d784c247d1b37d5ae6128f76f01d5e5438c0b718c5…
-[1A[2K🌎 Downloaded bucket 5 633dbfc207f18fe6269ef6d784c247d1b37d5ae6128f76f01d5e5438c0b718c5 (130.6 KB)
-🌎 Downloading bucket 6 48bb5bc9844f9fb04e11622a5c44aa894c10017e629b836b16b633567ffeb435…
-[1A[2K🌎 Downloaded bucket 6 48bb5bc9844f9fb04e11622a5c44aa894c10017e629b836b16b633567ffeb435 (183.2 KB)
-🌎 Downloading bucket 7 a315f227d366aa594e9277d8dc159434c85c037959006439c58c5bf6780016ca…
-[1A[2K🌎 Downloaded bucket 7 a315f227d366aa594e9277d8dc159434c85c037959006439c58c5bf6780016ca (334.6 KB)
-🌎 Downloading bucket 8 eb9b084d558b9a64e6dfdad8fbb2654672bdc5c93372482f6406a6e7244cd42d…
-[1A[2K🌎 Downloaded bucket 8 eb9b084d558b9a64e6dfdad8fbb2654672bdc5c93372482f6406a6e7244cd42d (1.1 MB)
-🌎 Downloading bucket 9 323d1cd506bd15af3b3314a6eb59ca8875597b3909f28cbf316110cbe51bec97…
-[1A[2K🌎 Downloaded bucket 9 323d1cd506bd15af3b3314a6eb59ca8875597b3909f28cbf316110cbe51bec97 (964.7 KB)
-🌎 Downloading bucket 10 dbd942a45fb976ad204beac2c8e4b897ac74178d647601d92a2df72976f17904…
-[1A[2K🌎 Downloaded bucket 10 dbd942a45fb976ad204beac2c8e4b897ac74178d647601d92a2df72976f17904 (3.7 MB)
-🌎 Downloading bucket 11 645cdc85f4f99ee1e8972a0245275a382ea85af8b816c6c4856434845e43d190…
-[1A[2K🌎 Downloaded bucket 11 645cdc85f4f99ee1e8972a0245275a382ea85af8b816c6c4856434845e43d190 (3.3 MB)
-🌎 Downloading bucket 12 1b56254c036bfa4782bbd9b7e33f6153bfaba9e17b076dd3855c2c05325b44c9…
-[1A[2K🌎 Downloaded bucket 12 1b56254c036bfa4782bbd9b7e33f6153bfaba9e17b076dd3855c2c05325b44c9 (7.3 MB)
-🌎 Downloading bucket 13 009e4e26ffbee0872bdc1f9bb9a8b678157bf126bdea4e329db913443736cf2a…
-[1A[2K🌎 Downloaded bucket 13 009e4e26ffbee0872bdc1f9bb9a8b678157bf126bdea4e329db913443736cf2a (10.7 MB)
-🌎 Downloading bucket 14 46ab6f2649bd09f0b6801d7974b4247645265056b22c1e277f5d2660e5a8d7f7…
-[1A[2K🌎 Downloaded bucket 14 46ab6f2649bd09f0b6801d7974b4247645265056b22c1e277f5d2660e5a8d7f7 (36.4 MB)
-🌎 Downloading bucket 15 8473e0a219f03f0b2fb5d470e516fe2fa546de6a45b8783b7892a39636519096…
-[1A[2K🌎 Downloaded bucket 15 8473e0a219f03f0b2fb5d470e516fe2fa546de6a45b8783b7892a39636519096 (24.9 MB)
-🌎 Downloading bucket 16 d887db1c3be85a179817ebcaf44866fbae1ee5b30c63a4aac392133a564caa38…
-[1A[2K🌎 Downloaded bucket 16 d887db1c3be85a179817ebcaf44866fbae1ee5b30c63a4aac392133a564caa38 (94.9 MB)
-🌎 Downloading bucket 17 a997ed6a8418803bd38f2a67d6d4d9d395d05d6d0630d5c45e1890798c68d668…
-[1A[2K🌎 Downloaded bucket 17 a997ed6a8418803bd38f2a67d6d4d9d395d05d6d0630d5c45e1890798c68d668 (83.0 MB)
-🌎 Downloading bucket 18 d130a8683933545ae1fd33548b325acccb95b0ce8a584fb649bb71194ade0afe…
-[1A[2K🌎 Downloaded bucket 18 d130a8683933545ae1fd33548b325acccb95b0ce8a584fb649bb71194ade0afe (190.9 MB)
